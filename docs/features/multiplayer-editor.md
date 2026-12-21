@@ -46,12 +46,12 @@ A revision can break rules that new writes must follow. For example, a node from
 
 ## Engine
 
-The editor uses the Rust engine of the server through its WebAssembly binding, the `lfx-native` package in `src/lfx-native/crates/lfx-wasm`. The frontend depends on it with a `file:` link. It is not published.
+The editor uses the Rust engine of the server through its WebAssembly binding, the `lfx-native` package in `src/lfx-native/crates/lfwriter-wasm`. The frontend depends on it with a `file:` link. It is not published.
 
 Build the package before you build or test the frontend. This needs the Rust toolchain of `src/lfx-native` and `wasm-bindgen-cli` at the version of the `wasm-bindgen` crate:
 
 ```bash
-npm --prefix src/lfx-native/crates/lfx-wasm run build
+npm --prefix src/lfx-native/crates/lfwriter-wasm run build
 ```
 
 The editor loads the WebAssembly module with its own `fetch` call. The editor's global fetch interceptor fails on a `fetch` call with no options, and the binding's own loader makes such a call.
